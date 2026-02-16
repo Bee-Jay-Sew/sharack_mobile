@@ -17,7 +17,6 @@ class _SignInRegisterScreenState extends State<SignInRegisterScreen> {
     return Scaffold(
       // We use a Container here as the direct child of Scaffold
       body: Container(
-        // ⭐ This ensures the container takes up the full height/width of the screen
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
@@ -92,8 +91,8 @@ class _SignInRegisterScreenState extends State<SignInRegisterScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: Row(
                       children: [
-                        Expanded(
-                          child: _glassButton(
+                          Expanded(
+                            child: _glassButton(
                             text: "Sign In",
                             onTap: () {
                               Navigator.push(
@@ -143,7 +142,7 @@ class _SignInRegisterScreenState extends State<SignInRegisterScreen> {
         child: GestureDetector(
           onTap: onTap,
           child: Container(
-            height: 56,
+            height: MediaQuery.of(context).size.height * 0.07,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.15),
