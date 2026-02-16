@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '3.2_signin.dart';
+import 'core/responsive.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({Key? key}) : super(key: key);
@@ -151,7 +152,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       text: "Register",
                       onTap: () {
                         if (_formKey.currentState!.validate()) {
-                          // Logic here
+                          // Pass to SignInScreen
+                          Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignInScreen(),
+                          ),
+                        );
                         }
                       },
                     ),
@@ -262,11 +269,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   // Solid/Glass Action Button
   Widget _mainActionButton({required String text, required VoidCallback onTap}) {
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 200,
-        height: 56,
+        width: w * 0.5,
+        height: h * 0.07,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.white, // Solid white for the main CTA button to make it pop
@@ -277,7 +286,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         child: Text(
           text,
-          style: const TextStyle(color: Color(0xFF081423), fontSize: 16, fontWeight: FontWeight.bold),
+          style: TextStyle(color: const Color(0xFF081423), fontSize: Responsive.text(context, 16), fontWeight: FontWeight.bold),
         ),
       ),
     );
