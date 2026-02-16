@@ -19,7 +19,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 5000),
       vsync: this,
     );
     _scaleAnimation = Tween<double>(
@@ -59,8 +59,21 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF21277B),
-      body: Center(
+      backgroundColor: const Color(0xFF081423),
+      body: Container(
+        constraints: const BoxConstraints.expand(),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF081423),
+              Color(0xFF1E3A5F),
+              Color(0xFF2F5D8A),
+            ],
+          ),
+        ),
+        child: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
           child: ScaleTransition(
@@ -110,6 +123,7 @@ class _SplashScreenState extends State<SplashScreen>
               ],
             ),
           ),
+        ),
         ),
       ),
     );
